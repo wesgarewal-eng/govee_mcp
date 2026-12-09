@@ -23,7 +23,7 @@ Ask your AI assistant things like:
 - A Govee account with devices set up in the Govee Home app.
 - A Govee cloud API key.
 - Devices supported by the Govee cloud API.
-- An MCP-compatible client, such as CoBots or Claude Desktop.
+- An MCP-compatible client, such as Claude Desktop.
 
 Available controls depend on each device. For example, a basic bulb cannot use RGBIC segment controls.
 
@@ -67,42 +67,7 @@ Install the dependencies:
 python -m pip install -r requirements.txt
 ```
 
-## 3. Connect CoBots
-
-Open CoBots' MCP configuration file:
-
-```text
-%APPDATA%\CoBots\mcp-servers.json
-```
-
-Add the Govee server to the `servers` array. Replace both paths and the placeholder key with your own values:
-
-```json
-{
-  "version": 1,
-  "servers": [
-    {
-      "id": "govee",
-      "name": "govee",
-      "defaultOn": true,
-      "type": "stdio",
-      "command": "C:/path/to/govee_mcp/.venv/Scripts/python.exe",
-      "args": [
-        "C:/path/to/govee_mcp/govee_mcp_server.py"
-      ],
-      "env": {
-        "GOVEE_API_KEY": "your-govee-api-key"
-      }
-    }
-  ]
-}
-```
-
-Use absolute paths. On Windows, JSON paths can use forward slashes as shown above. If you already have other MCP servers, add this object without removing them.
-
-Restart CoBots, enable the Govee MCP server if necessary, and start a new chat.
-
-## Alternative: Claude Desktop
+## 3. Connect Claude Desktop
 
 Add this to your Claude Desktop MCP configuration:
 
