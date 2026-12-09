@@ -7,7 +7,7 @@ import httpx
 from mcp.server.mcpserver import MCPServer
 
 API_BASE = "https://openapi.api.govee.com"
-API_KEY = os.environ.get("GOVEE_API_KEY", "dae4f640-33e3-432a-9071-d8d58b2c45ac")
+API_KEY = os.environ.get("GOVEE_API_KEY", "")
 
 mcp = MCPServer("Govee Smart Home")
 
